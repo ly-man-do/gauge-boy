@@ -1,6 +1,6 @@
 # Project Brief: Gauge Boy: OBD-II Deluxe
 
-**Version:** 1.22.0
+**Version:** 1.23.0
 **Product name:** Gauge Boy: OBD-II Deluxe (short name: Gauge Boy)
 **Date:** 2026-11-15
 **Status:** Final (baseline). Later changes get a new version and a changelog entry.
@@ -73,7 +73,7 @@ The 3DS has no Bluetooth and no USB host mode, so the connection has to go over 
   4. Data model (latest values, history buffer, logger)
   5. UI (top screen gauges, bottom screen touch menus)
 - **Threading:** Polling runs on its own thread so the UI stays smooth.
-- **Target hardware:** New 3DS family only. The app enables the 804 MHz clock and L2 cache (`osSetSpeedupEnable`) and may use the extra memory and CPU core. On an Old 3DS it shows an "unsupported device" message and exits.
+- **Target hardware:** every 3DS model (3DS, 3DS XL, 2DS, New 3DS, New 3DS XL, New 2DS XL), one build for all (owner decision 2026-11-27). On New 3DS models the app enables the 804 MHz clock and L2 cache (`osSetSpeedupEnable`, a no-op on the others). It uses the standard 64 MB app memory and the main CPU cores only, so it runs the same everywhere.
 - **Config:** Saved to `sdmc:/3ds/gauge-boy/config.ini` (adapter IP/port, units, selected PIDs, per-vehicle settings such as engine displacement).
 - **Connection loss:** Wi-Fi drops when the 3DS sleeps (lid closed); the transport reconnects on wake without restarting the app.
 
@@ -116,7 +116,7 @@ The 3DS has no Bluetooth and no USB host mode, so the connection has to go over 
 - Pop-up alerts (redline, warning codes) appear slightly in front of the screen.
 - Depth scales with the slider; slider at zero gives a clean 2D view.
 - Option in SETUP to cap the maximum depth for comfort.
-- Rendered with citro3d stereo (separate left and right eye images); the New 3DS speedup mode keeps both eyes at 60 fps.
+- Rendered with citro3d stereo (separate left and right eye images); the New 3DS speedup mode keeps both eyes at 60 fps. Older models run the same screens as fast as they can; the 2DS has no 3D screen.
 
 **Navigation (touch only):**
 - All menus are selected by tapping the bottom screen. Buttons are large (at least 40x40 px) so they work with a finger, not just the stylus. Exception: the HOME screen's START Close bar (System Settings' own bottom bar) is full width but 38 px tall.
@@ -267,7 +267,7 @@ The 3DS has no Bluetooth and no USB host mode, so the connection has to go over 
 - The ELM327 driver and OBD-II decoding are written as plain C with no 3DS dependencies, so they compile and run as unit tests on a normal computer.
 - An ELM327 emulator on the computer stands in for the car during development, over the same TCP connection.
 - Every change must pass a full devkitPro build in CI.
-- UI layout can be checked in a 3DS emulator; real 3D depth, Wi-Fi to the adapter, audio and timers are verified by the owner on a New 3DS.
+- UI layout can be checked in a 3DS emulator; real 3D depth, Wi-Fi to the adapter, audio and timers are verified by the owner on a New 3DS, with spot checks on an older model.
 
 ## 6. Features by Milestone
 
@@ -286,7 +286,7 @@ The 3DS has no Bluetooth and no USB host mode, so the connection has to go over 
 
 ## 7. Hardware and Test Setup
 
-- New 3DS / New 3DS XL / New 2DS XL with custom firmware (Luma3DS) and Homebrew Launcher (Old 3DS family not supported in v1)
+- Any 3DS model with custom firmware (Luma3DS) and Homebrew Launcher; tested on a New 3DS and a 2DS
 - 2 to 3 Wi-Fi ELM327 adapters (different brands, v1.5 and v2.1 clones)
 - **Primary test vehicle: 2008 Honda Ridgeline** (3.5L V6, naturally aspirated). Notes:
   - Protocol: ISO 9141-2 (5 baud init, 10.4 kbaud), found by auto-detect in M0 (`ATDPN` = `A3`), not ISO 15765-4 CAN as first expected. The first search takes about 4.5 s; the engine must be running (with only the ignition on, the ECU did not answer).
@@ -340,14 +340,14 @@ The 3DS has no Bluetooth and no USB host mode, so the connection has to go over 
 - On CAN cars (ISO 15765-4, e.g. the 2023 Subaru Ascent), shows at least 8 live PIDs with 2 Hz or faster refresh. Older buses can't: the 2008 Ridgeline (ISO 9141-2) manages about 5.5 requests a second in total, so there the fast PIDs of a focused LIVE view refresh at about 1-1.5 Hz.
 - Runs 30 minutes without a crash or memory leak.
 - A fresh New 3DS with FBI installs the app by scanning the README QR code alone.
-- UI holds a steady 60 fps on the top screen while polling, with the 3D slider at maximum.
+- UI holds a steady 60 fps on the top screen while polling, with the 3D slider at maximum, on New 3DS models (older models: best effort).
 - Every menu and function can be reached by touch alone.
 - Music and sound effects play with no stutter while gauges update at 60 fps.
 - 0–60 timer result on the Ridgeline lands within 0.5 s of a GPS-based timer app.
 
 ## 10. Open Questions
 
-1. ~~Target hardware~~ Resolved in 0.2.0: New 3DS family only.
+1. ~~Target hardware~~ Resolved in 0.2.0: New 3DS family only; widened in 1.23.0 to every 3DS model.
 2. ~~ESP32 bridge scope~~ Resolved in 0.3.0: backup only, triggered by the M0 go / no-go rule.
 3. Licensing: the source is public; the MIT license was removed in 1.20.0 (owner decision), and a license may be chosen later.
 4. ~~Solo or team / timeline~~ Resolved in 0.5.0 and 0.7.0: solo, no fixed timeline.
@@ -361,6 +361,7 @@ The 3DS has no Bluetooth and no USB host mode, so the connection has to go over 
 
 | Version | Date | Changes |
 |---|---|---|
+| 1.23.0 | 2026-11-27 | Owner decision: every 3DS model is supported with one build (was New 3DS only); the unsupported-device screen is removed; 60 fps is the target on New 3DS models, best effort on older ones (sections 5, 5b, 5g, 7, 9, 10); `CLAUDE.md` updated to 1.28.0 |
 | 1.22.0 | 2026-11-18 | Owner decisions: night theme only for now (day mode dropped): black, white and red, neutral-grey 3DS system buttons (section 5b colors); the 3DS system UI pieces (HOME Menu status bar, System Settings bottom bar, tabs, buttons, choices, sliders, dialogs) are Nintendo's own, extracted from the owner's console and shipped, risk accepted (sections 5b, 8); the HOME Close bar is 38 px tall; `ctrtool` approved as a dev-only extraction tool; `CLAUDE.md` updated to 1.27.0 |
 | 1.21.0 | 2026-11-18 | Owner decision: text uses the 3DS system font, loaded from the console at runtime and never shipped; other fonts stay open-licensed (sections 5b, 8); `CLAUDE.md` updated to 1.26.0 |
 | 1.20.0 | 2026-11-18 | Owner decision: the MIT license is removed for now (may be reviewed later); copies published before stay MIT; third-party licenses and notices are kept (sections 2, 5a, 10); `CLAUDE.md` updated to 1.25.0 |

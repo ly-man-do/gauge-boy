@@ -1,5 +1,5 @@
 name: Adapter / vehicle compatibility report
-description: Tell us how Gauge Boy worked with your Wi-Fi ELM327 adapter, New 3DS and vehicle.
+description: Tell us how Gauge Boy worked with your Wi-Fi ELM327 adapter, 3DS and vehicle.
 title: "[Compat] <adapter> + <vehicle>"
 labels: ["compatibility"]
 body:

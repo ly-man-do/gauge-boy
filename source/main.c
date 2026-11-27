@@ -1,7 +1,7 @@
 /*
  * Gauge Boy: OBD-II Deluxe
- * Entry point: New 3DS check, speedup mode, startup safety notice, then
- * the M0 spike app.
+ * Entry point: speedup mode (New 3DS models; ignored on the others), startup
+ * safety notice, then the app. Runs on every 3DS model.
  */
 #include <3ds.h>
 #include <stdbool.h>
@@ -29,19 +29,10 @@ static bool wait_for_tap(void)
     return false;
 }
 
-static bool is_new_3ds(void)
-{
-    bool is_new = false;
-    if (R_FAILED(APT_CheckNew3DS(&is_new))) {
-        return false;
-    }
-    return is_new;
-}
-
 /* The first screen, drawn with the UI kit; false if the kit can't start (then
  * the text version is used). Waits for a tap (or START). *go is false if the app
  * should quit. */
-static bool start_screen(bool unsupported, bool *go)
+static bool start_screen(bool *go)
 {
     PrintConsole top, bottom;
     consoleInit(GFX_TOP, &top);         /* the consoles' RGB565 framebuffers, as the app uses */
@@ -58,7 +49,7 @@ static bool start_screen(bool unsupported, bool *go)
         }
         float t = (float)(osGetTime() % 2400) / 2400.0f;   /* 2.4 s a pulse */
         float pulse = 0.35f + 0.65f * (t < 0.5f ? 1.0f - 2.0f * t : 2.0f * t - 1.0f);
-        start_draw(unsupported, GB_VERSION_TEXT, pulse);
+        start_draw(GB_VERSION_TEXT, pulse);
     }
     kit_exit();   /* the app starts the kit again with its own screens */
     return true;
@@ -68,27 +59,11 @@ int main(void)
 {
     gfxInitDefault();
     bool go = false;
-    bool unsupported = !is_new_3ds();
 
-    if (unsupported) {
-        if (!start_screen(true, &go)) {
-            PrintConsole top;
-            consoleInit(GFX_TOP, &top);
-            printf("Gauge Boy %s\n\n", GB_VERSION_TEXT);
-            printf("Unsupported device.\n\n");
-            printf("Gauge Boy needs a New 3DS,\n");
-            printf("New 3DS XL or New 2DS XL.\n\n");
-            printf("Tap the touch screen or\n");
-            printf("press START to exit.\n");
-            wait_for_tap();
-        }
-        gfxExit();
-        return 0;
-    }
-
+    /* The 804 MHz clock and L2 cache on New 3DS models; a no-op on the others. */
     osSetSpeedupEnable(true);
 
-    if (!start_screen(false, &go)) {
+    if (!start_screen(&go)) {
         PrintConsole top;
         consoleInit(GFX_TOP, &top);
         printf("Gauge Boy: OBD-II Deluxe %s\n\n", GB_VERSION_TEXT);

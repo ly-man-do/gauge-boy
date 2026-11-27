@@ -71,7 +71,7 @@ tools/check-scenarios.sh            # or: tools/check-scenarios.sh tracker
   `[adapter]` in Azahar's emulated SD card, `sdmc/3ds/gauge-boy/config.ini` (on macOS:
   `~/Library/Application Support/Azahar/sdmc/`). Azahar passes the app's sockets through to this
   computer. Set System Model to New 3DS.
-- **Real New 3DS on your home Wi-Fi:** start with `tools/run-emulator.sh --lan` and set `host` in the
+- **Real 3DS on your home Wi-Fi:** start with `tools/run-emulator.sh --lan` and set `host` in the
   3DS's `sdmc:/3ds/gauge-boy/config.ini` to this computer's IP address.
 
 ### Limits

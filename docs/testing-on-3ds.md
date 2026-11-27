@@ -1,12 +1,12 @@
-# Testing Gauge Boy on a real New 3DS
+# Testing Gauge Boy on a real 3DS
 
-How to get the current build onto your New 3DS and run the M0 spike tests with a Wi-Fi ELM327 adapter.
+How to get the current build onto your 3DS and run the M0 spike tests with a Wi-Fi ELM327 adapter.
 
 > **Safety:** do every step here parked, with the engine off or idling, or as a passenger. Never touch the 3DS while driving.
 
 ## What you need
 
-- A **New** Nintendo 3DS, New 3DS XL or New 2DS XL with **Luma3DS** and the **Homebrew Launcher**. If you don't have these yet, follow [3ds.hacks.guide](https://3ds.hacks.guide/). Older (non-New) 3DS models show "unsupported device" and exit.
+- Any Nintendo 3DS model (3DS, 3DS XL, 2DS or a New model) with **Luma3DS** and the **Homebrew Launcher**. If you don't have these yet, follow [3ds.hacks.guide](https://3ds.hacks.guide/). New models run it fastest.
 - A **Wi-Fi** ELM327 adapter (Bluetooth adapters can't work: the 3DS has no Bluetooth radio).
 - One way to put files on the SD card: a card reader, FTP, or `3dslink` (see step 2).
 
@@ -181,7 +181,6 @@ File a [compatibility report](https://github.com/ly-man-do/gauge-boy/issues/new?
 | Problem | Try |
 |---|---|
 | Gauge Boy isn't in the Homebrew Launcher | Check the path is `/3ds/gauge-boy/gauge-boy.3dsx` and the file isn't a zip. |
-| "Unsupported device" | It's an Old 3DS / 2DS. Gauge Boy needs a New 3DS model. |
 | Adapter network not listed | Ignition on? Adapter LED lit? The 3DS can't see ad-hoc or 5 GHz networks. |
 | `Network error (errno 115 at socket(): ...)` | The 3DS isn't on the adapter's Wi-Fi. Tap CONNECT again and read the Wi-Fi join line above it. As a manual fallback, open the Rosalina menu (**L + Down + Select**) > **System configuration** > **Control wireless connection**, force the adapter's slot, then return to Gauge Boy. |
 | Adapter joined, but **Test Connection** fails with `003-2002` and CONNECT gives errno 115 | The 3DS rejects networks without internet. Answer its connection test with `tools/fake_conntest.py` on a computer on the adapter's network (see `tools/README.md`, "Fake 3DS connection test"). |

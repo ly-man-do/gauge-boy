@@ -2,14 +2,12 @@
 
 Every screen and button in the app as it is now. Kept up to date with each UI change (`CLAUDE.md` section 5).
 
-**As of:** 2026-11-19, LIVE pages past 16 values (gauge-boy-81o)
+**As of:** 2026-11-27, every 3DS model; no unsupported-device screen (gauge-boy-sam)
 
 The arrow (→) shows where a button goes or what it does. On the bottom screen everything is reached by touch; the physical buttons in brackets are optional shortcuts.
 
 ```
 Gauge Boy
-├── Unsupported device screen        (Old 3DS / 2DS only: the HOME title, "Unsupported device" and
-│                                     which consoles it needs; tap or START exits)
 └── Safety notice                    (top: the HOME title and version, the amber SAFETY NOTICE panel,
                                      the unofficial line; bottom: a pulsing ring, tap the touch
                                      screen to continue)

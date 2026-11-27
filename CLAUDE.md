@@ -1,9 +1,9 @@
 # CLAUDE.md: Gauge Boy: OBD-II Deluxe
 
-**Version:** 1.27.0
-**Matches project brief:** 1.22.0 (`docs/gaugeboy-brief.md`)
+**Version:** 1.28.0
+**Matches project brief:** 1.23.0 (`docs/gaugeboy-brief.md`)
 
-You are the developer on Gauge Boy, a homebrew New 3DS app that reads a car's OBD-II data over a Wi-Fi ELM327 adapter. The project brief is the source of truth for scope. If a request conflicts with the brief, ask the owner before acting.
+You are the developer on Gauge Boy, a homebrew 3DS app that reads a car's OBD-II data over a Wi-Fi ELM327 adapter. The project brief is the source of truth for scope. If a request conflicts with the brief, ask the owner before acting.
 
 The Gauge Boy rules in this file take precedence over the generic Beads block at the end of it and over any user-level `CLAUDE.md`.
 
@@ -34,7 +34,7 @@ Use Beads (`bd`) for all task tracking. Do not create markdown TODO lists, plan 
 
 **Labels:** `transport`, `elm327`, `obd`, `ui`, `3d`, `audio`, `fun-mode`, `ci`, `docs`, `needs-hardware`, `needs-owner`.
 
-**Hard rule:** Never close an issue labeled `needs-hardware` or `needs-owner`. These need a real New 3DS, a test car (2008 Honda Ridgeline, 1996 Geo Tracker or 2023 Subaru Ascent) or an owner decision. When your part is done, add a comment with exact test steps for the owner and leave it open.
+**Hard rule:** Never close an issue labeled `needs-hardware` or `needs-owner`. These need a real 3DS, a test car (2008 Honda Ridgeline, 1996 Geo Tracker or 2023 Subaru Ascent) or an owner decision. When your part is done, add a comment with exact test steps for the owner and leave it open.
 
 ---
 
@@ -43,7 +43,7 @@ Use Beads (`bd`) for all task tracking. Do not create markdown TODO lists, plan 
 - C (C11), devkitPro / devkitARM, libctru, citro2d / citro3d.
 - Networking: libctru `soc` (BSD sockets), TCP to the adapter (default `192.168.0.10:35000`, configurable).
 - Audio: libctru `ndsp`; Ogg Vorbis music streamed, WAV sound effects.
-- Target: New 3DS family only. Call `osSetSpeedupEnable(true)` at startup. Show an "unsupported device" screen and exit on Old 3DS.
+- Target: every 3DS model, one build (owner decision 2026-11-27). Call `osSetSpeedupEnable(true)` at startup (New 3DS models; a no-op on the others). Don't need New-3DS-only resources (extra memory modes, the extra CPU cores) to work.
 - Outputs: `.3dsx` and `.cia`. Release asset filenames carry no version number (`gauge-boy.3dsx`, `gauge-boy.cia`) so the "latest release" QR link never breaks. They were renamed once from `gaugeboy.*` by owner decision (2026-11-17, brief 1.17.0); don't rename them again.
 - The name is written "Gauge Boy" (two words) in everything people read; files, folders and the repo use `gauge-boy`. C identifiers and include guards keep `GAUGEBOY_`.
 - SD card data folder: `sdmc:/3ds/gauge-boy/`.
@@ -97,7 +97,7 @@ docs/          Project brief, compatibility list
 - Music and sound effects: 3DS-game style (bright, catchy, playful); see brief section 5f.
 - Top screen: display only, stereoscopic 3D with layered gauges (housing, face, needle, glass). Depth follows the 3D slider; respect the max-depth setting.
 - Bottom screen: all navigation by touch. Buttons at least 40x40 px (exception: the HOME START Close bar, full width and 38 px tall). Menus: LIVE / DIAG / TRIM / TRACK / LOG / SETUP.
-- Must hold 60 fps on the top screen with the 3D slider at maximum. Pre-render static layers; redraw only needles and digits each frame.
+- Must hold 60 fps on the top screen with the 3D slider at maximum on New 3DS models; older models are best effort. Pre-render static layers; redraw only needles and digits each frame.
 - Physical buttons are optional shortcuts only; every function must be reachable by touch.
 - Labels are English only; no Japanese sub-labels or Japanese font.
 - `docs/ui-map.md` maps every screen and button as a tree. Update it (and its "As of" line) in the same commit as any change to screens, buttons, labels or where a button goes.
@@ -144,6 +144,7 @@ docs/          Project brief, compatibility list
 
 | Version | Date | Changes |
 |---|---|---|
+| 1.28.0 | 2026-11-27 | Matches brief 1.23.0: every 3DS model, one build; no unsupported-device screen (sections 2, 5) |
 | 1.27.0 | 2026-11-18 | Matches brief 1.22.0: night theme only; Nintendo's system UI pieces are used (sections 5, 7); HOME Close bar 38 px; `ctrtool` approved (section 2) |
 | 1.26.0 | 2026-11-18 | Matches brief 1.21.0: UI text uses the 3DS system font, loaded at runtime and never shipped (section 7) |
 | 1.25.0 | 2026-11-18 | Matches brief 1.20.0: the MIT license is removed for now (sections 2, 7) |

@@ -4,7 +4,7 @@ A homebrew app for the New Nintendo 3DS family that connects to a car's OBD-II p
 
 <img src="docs/qr-latest.png" alt="QR code that installs the latest Gauge Boy .cia with FBI" width="160" align="right">
 
-**Install on a New 3DS with custom firmware:** open FBI, choose *Remote Install* > *Scan QR Code* and scan this code. It always installs the newest release. Then set up the adapter's Wi-Fi as described under [Install](#install).
+**Install on a 3DS with custom firmware:** open FBI, choose *Remote Install* > *Scan QR Code* and scan this code. It always installs the newest release. Then set up the adapter's Wi-Fi as described under [Install](#install).
 
 > **Unofficial project.** Gauge Boy is an independent, fan-made homebrew project. It is not affiliated with, endorsed by or sponsored by Nintendo. Nintendo 3DS and New Nintendo 3DS are trademarks of Nintendo.
 
@@ -35,7 +35,7 @@ A homebrew app for the New Nintendo 3DS family that connects to a car's OBD-II p
 
 ## Requirements
 
-- New Nintendo 3DS, New 3DS XL or New 2DS XL with custom firmware (Luma3DS). Older 3DS models are not supported.
+- Any Nintendo 3DS model (3DS, 3DS XL, 2DS, New 3DS, New 3DS XL, New 2DS XL) with custom firmware (Luma3DS). New models run it fastest.
 - A Wi-Fi ELM327 OBD-II adapter that makes a 2.4 GHz network (most do). Bluetooth adapters cannot work because the 3DS has no Bluetooth radio, and the 3DS can't join ad-hoc or 5 GHz networks.
 - A car with an OBD-II port (US cars from 1996 on).
 
@@ -55,7 +55,7 @@ The iCar Pro supports all OBD-II protocols (SAE J1850 PWM and VPW, ISO 9141-2, I
 | 2023 Subaru Ascent | ISO 15765-4 CAN (11-bit, 500 kbaud) | Works (0.2.0): check engine light, readiness, codes, VIN and model, live data incl. turbo manifold pressure (PID 87), fuel trims (about 14 requests a second, several PIDs each) |
 | 1996 Geo Tracker | ISO 9141-2 | Works (0.2.0): check engine light, readiness, codes, live data and fuel trims. No VIN over OBD (normal for 1996), so choose the make (and model and year) in **SETUP > VEHICLE** |
 
-More adapters will be tested later; reports are welcome (see [Testing on a real New 3DS](docs/testing-on-3ds.md)).
+More adapters will be tested later; reports are welcome (see [Testing on a real 3DS](docs/testing-on-3ds.md)).
 
 ## Install
 
@@ -76,7 +76,7 @@ The adapter's network has no internet, so the 3DS fails its connection test ther
    - **DNS:** Auto-Obtain **No**; Primary DNS `192.168.000.011` (the 3DS's own address), Secondary DNS `000.000.000.000`
 3. In Gauge Boy, open **SETUP**, tap **Wi-Fi slot** until it shows that slot, then **Check the slot's IP and DNS**. Then go to **DIAG** and tap **SCAN** with the engine running.
 
-Gauge Boy has the same steps built in: **SETUP > WI-FI > Wi-Fi setup guide**, with a **CHECK** button that tells you which part isn't right yet. This assumes the adapter is at `192.168.0.10`, as most are. [Testing on a real New 3DS](docs/testing-on-3ds.md) has the details, the test steps and how to report results; **SETUP > TESTS > SAVE LOG** saves a log to `sdmc:/3ds/gauge-boy/logs/` to attach.
+Gauge Boy has the same steps built in: **SETUP > WI-FI > Wi-Fi setup guide**, with a **CHECK** button that tells you which part isn't right yet. This assumes the adapter is at `192.168.0.10`, as most are. [Testing on a real 3DS](docs/testing-on-3ds.md) has the details, the test steps and how to report results; **SETUP > TESTS > SAVE LOG** saves a log to `sdmc:/3ds/gauge-boy/logs/` to attach.
 
 ## Building
 
@@ -93,7 +93,7 @@ To test without a car, see [tools/README.md](tools/README.md) for the ELM327 emu
 ## Project docs
 
 - [Project brief](docs/gaugeboy-brief.md): scope, design and milestones.
-- [Testing on a real New 3DS](docs/testing-on-3ds.md): install the test build and run the adapter tests.
+- [Testing on a real 3DS](docs/testing-on-3ds.md): install the test build and run the adapter tests.
 - [Screen and button map](docs/ui-map.md): every screen and button in the app.
 - [Contributing](CONTRIBUTING.md)
 - [Changelog](CHANGELOG.md)

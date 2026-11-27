@@ -93,7 +93,7 @@ AccessControlInfo:
 
   # New3DS Exclusive Process Settings
   SystemModeExt                 : Legacy # Legacy(Default)/124MB/178MB; Legacy matches the .3dsx under the Homebrew Launcher
-  CpuSpeed                      : 804MHz # New 3DS only app; main.c also calls osSetSpeedupEnable
+  CpuSpeed                      : 804MHz # New 3DS models (ignored on the others); main.c also calls osSetSpeedupEnable
   EnableL2Cache                 : true
   CanAccessCore2                : true 
 
