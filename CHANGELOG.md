@@ -4,7 +4,9 @@ All notable changes to Gauge Boy are recorded here. The format follows [Keep a C
 
 ## [Unreleased]
 
-The version is now 0.5.0 (owner decision 2026-11-19, for the UI polish work; the M3 to M5 epics are still open).
+## [0.5.0] - 2026-11-27
+
+The UI polish release, with the logging and track-mode work since 0.2.0 (the M3 to M5 milestones are still open). Every screen has the new 3DS-game look: the night theme with the 3DS's own system pieces, the HOME Menu status bar, and an Info page wherever there's something to explain. New since 0.2.0: **LOG** records drives to the SD card and replays them as graphs; **TRACK** has Time Attack, Shift Light, G-Meter, Rev Sync, Eco Challenge and achievements; **GARAGE** keeps each car's card with a photo from the 3DS camera, a trip meter and a mileage log; DIAG shows freeze frames and the modules that answered. Gauge Boy now runs on every 3DS model, from the original 3DS and 2DS to the New 3DS family.
 
 ### Changed
 
@@ -161,6 +163,9 @@ First test release of the M0 spike: an adapter test app for checking whether a N
 - Guide for installing and testing on a real New 3DS (`docs/testing-on-3ds.md`).
 - Release workflow: pushing a `v*` tag runs the tests, builds `gaugeboy.3dsx` and `gaugeboy.cia` and publishes them on a GitHub release under those fixed names, so the `releases/latest/download/` links always get the newest version. It stops if the tag, `source/version.h` and `CHANGELOG.md` disagree.
 
-[Unreleased]: https://github.com/ly-man-do/gauge-boy/compare/v0.0.2...HEAD
+[Unreleased]: https://github.com/ly-man-do/gauge-boy/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/ly-man-do/gauge-boy/compare/v0.2.0...v0.5.0
+[0.2.0]: https://github.com/ly-man-do/gauge-boy/compare/v0.1.0...v0.2.0
+[0.1.0]: https://github.com/ly-man-do/gauge-boy/compare/v0.0.2...v0.1.0
 [0.0.2]: https://github.com/ly-man-do/gauge-boy/compare/v0.0.1...v0.0.2
 [0.0.1]: https://github.com/ly-man-do/gauge-boy/releases/tag/v0.0.1
